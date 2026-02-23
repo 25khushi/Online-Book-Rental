@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | Book Rental</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.0/css/all.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<div id="header-placeholder"></div>
+<script>
+    fetch('header.html')
+        .then(res => res.text())
+        .then(data => document.getElementById('header-placeholder').innerHTML = data);
+</script>
+
+<div class="container my-5">
+    <main>
+        <div class="py-4 text-center">
+            <h1 class="page-title"><i class="fas fa-shopping-cart me-2"></i>Checkout</h1>
+            <hr class="page-divider">
+        </div>
+
+        <div class="row g-5">
+
+            <!-- Order Summary -->
+            <div class="col-md-5 col-lg-4 order-md-last">
+                <div class="card shadow sticky-top" style="top: 90px;">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-book me-2"></i>Your Book</h5>
+                    </div>
+
+                    <div class="card-body">
+                        <!-- Book Image -->
+                        <div class="text-center mb-3">
+                            <img id="checkoutBookImage" src="" class="img-fluid rounded shadow" style="max-height: 200px; object-fit: cover; display: none;">
+                        </div>
+
+                        <!-- Book Title -->
+                        <h5 class="text-center fw-bold mb-3" id="orderBookTitle">Loading...</h5>
+                        <p class="text-center text-muted mb-3" id="orderBookAuthor"></p>
+
+                        <hr>
+
+                        <!-- Order Details -->
+                        <div class="mb-3">
+                            <p class="mb-2">
+                                <i class="fas fa-user me-2"></i><strong>Author:</strong> 
+                                <span id="checkoutAuthor">-</span>
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-tag me-2"></i><strong>MRP:</strong> 
+                                ₹<span id="checkoutMRP" class="text-decoration-line-through">599</span>
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-rupee-sign me-2"></i><strong>Rent Price:</strong> 
+                                ₹<span id="checkoutRentPrice">-</span> / day
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-calendar-alt me-2"></i><strong>Rental Days:</strong> 
+                                <span id="checkoutDays">-</span> days
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-calculator me-2"></i><strong>Total Rent:</strong> 
+                                ₹<span id="checkoutTotalRent">-</span>
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-shield-alt me-2"></i><strong>Security Deposit<sup class="text-danger">*</sup>:</strong> 
+                                ₹<span id="checkoutDeposit">200</span>
+                            </p>
+                            <hr>
+                            <p class="fw-bold fs-5 mb-0">
+                                <i class="fas fa-money-bill-wave me-2"></i><strong>Total Price:</strong> 
+                                ₹<span id="checkoutTotalPrice">-</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <h6 class="text-center mb-2"><sup class="text-danger">*</sup>Deposit Terms</h6>
+                        <ol class="small mb-0">
+                            <li>Aadhar photocopy & original must be shown at delivery.</li>
+                            <li>Deposit is refundable after book return in good condition.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping Address -->
+            <div class="col-md-7 col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0"><i class="fas fa-shipping-fast me-2"></i>Shipping Address</h5>
+                    </div>
+                    <div class="card-body">
+                        <form class="needs-validation" id="checkoutForm" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" placeholder="John Doe" required>
+                                    <div class="invalid-feedback">Please enter your name.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Mobile Number</label>
+                                    <input type="tel" class="form-control" id="mobile" placeholder="9876543210" maxlength="10" required>
+                                    <div class="invalid-feedback">Please enter your mobile number.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Address Line 1</label>
+                                    <input type="text" class="form-control" id="address1" placeholder="House No, Street Name" required>
+                                    <div class="invalid-feedback">Please enter your address.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Address Line 2 <span class="text-muted">(Optional)</span></label>
+                                    <input type="text" class="form-control" id="address2" placeholder="Landmark, Area">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">City</label>
+                                    <input type="text" class="form-control" id="city" placeholder="City" required>
+                                    <div class="invalid-feedback">City is required.</div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">State</label>
+                                    <select class="form-select" id="state" required>
+                                        <option value="">Choose...</option>
+                                        <option>Uttar Pradesh</option>
+                                        <option>Delhi</option>
+                                        <option>Maharashtra</option>
+                                        <option>Karnataka</option>
+                                        <option>Tamil Nadu</option>
+                                        <option>Gujarat</option>
+                                        <option>Rajasthan</option>
+                                        <option>West Bengal</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select a state.</div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Pin Code</label>
+                                    <input type="text" class="form-control" id="pincode" placeholder="246401" maxlength="6" required>
+                                    <div class="invalid-feedback">Pin code is required.</div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h5><i class="fas fa-credit-card me-2"></i>Payment Method</h5>
+
+                            <div class="my-3">
+                                <div class="form-check">
+                                    <input type="radio" class="form-check-input" name="paymentMethod" id="cod" checked required>
+                                    <label class="form-check-label" for="cod">
+                                        <i class="fas fa-money-bill-alt me-2"></i>Cash on Delivery (COD)
+                                    </label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input type="radio" class="form-check-input" name="paymentMethod" id="online" disabled>
+                                    <label class="form-check-label text-muted" for="online">
+                                        <i class="fas fa-laptop me-2"></i>Online Payment (Coming Soon)
+                                    </label>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <button class="w-100 btn btn-primary btn-lg" type="submit">
+                                <i class="fas fa-check-circle me-2"></i>Place Your Order
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+<script>
+    fetch('footer.html')
+        .then(res => res.text())
+        .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Main JS -->
+<script src="main.js"></script>
+
+<!-- Checkout Page Script -->
+<script>
+    // Get book data from localStorage or URL
+    function loadCheckoutData() {
+        // Try to get from localStorage first (set by book-detail page)
+        let bookData = localStorage.getItem('checkoutBook');
+        
+        if (bookData) {
+            bookData = JSON.parse(bookData);
+        } else {
+            // Fallback to sample data
+            bookData = {
+                id: 1,
+                title: "Sample Book",
+                author: "Unknown Author",
+                price: 5,
+                days: 5,
+                image: "Img/books/newArrival1.jpg"
+            };
+        }
+
+        // Calculate prices
+        const rentPrice = bookData.price;
+        const days = bookData.days || bookData.minDays || 5;
+        const totalRent = rentPrice * days;
+        const deposit = Math.max(200, Math.round(totalRent * 0.3)); // 30% of rent or min 200
+        const mrp = Math.round(totalRent * 3); // Estimated MRP
+        const totalPrice = totalRent + deposit;
+
+        // Update UI
+        document.getElementById('orderBookTitle').textContent = bookData.title;
+        document.getElementById('orderBookAuthor').textContent = bookData.author ? `By ${bookData.author}` : '';
+        document.getElementById('checkoutAuthor').textContent = bookData.author || 'Unknown';
+        document.getElementById('checkoutMRP').textContent = mrp;
+        document.getElementById('checkoutRentPrice').textContent = rentPrice;
+        document.getElementById('checkoutDays').textContent = days;
+        document.getElementById('checkoutTotalRent').textContent = totalRent;
+        document.getElementById('checkoutDeposit').textContent = deposit;
+        document.getElementById('checkoutTotalPrice').textContent = totalPrice;
+
+        // Show book image if available
+        if (bookData.image) {
+            const img = document.getElementById('checkoutBookImage');
+            img.src = bookData.image;
+            img.style.display = 'block';
+        }
+
+        // Clear localStorage after loading
+        localStorage.removeItem('checkoutBook');
+    }
+
+    // Load data when page loads
+    document.addEventListener('DOMContentLoaded', loadCheckoutData);
+</script>
+
+</body>
+</html>

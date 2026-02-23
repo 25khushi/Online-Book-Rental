@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results | Book Rental</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.0/css/all.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<div id="header-placeholder"></div>
+<script>
+    fetch('header.html')
+        .then(res => res.text())
+        .then(data => document.getElementById('header-placeholder').innerHTML = data);
+</script>
+
+<div class="container my-5">
+    <h1 class="page-title"><i class="fas fa-search me-2"></i>Search Results</h1>
+    <hr class="page-divider">
+
+    <!-- Search Info -->
+    <div class="alert" style="background: rgba(139, 111, 71, 0.1); border: 1px solid var(--primary);">
+        <i class="fas fa-info-circle me-2" style="color: var(--primary);"></i>
+        Showing results for: <strong id="searchQuery" style="color: var(--primary);"></strong>
+        <span id="resultCount" class="ms-2 badge" style="background: var(--primary);"></span>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form id="searchForm" class="d-flex gap-2">
+                <input type="text" class="form-control form-control-lg" id="searchInput" placeholder="Search for books, authors, categories...">
+                <button type="submit" class="btn btn-primary btn-lg px-4">
+                    <i class="fas fa-search me-2"></i>Search
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Container -->
+    <div id="resultsContainer" class="row g-4"></div>
+
+    <!-- No Results Message -->
+    <div id="noResults" class="text-center py-5" style="display: none;">
+        <i class="fas fa-search fa-5x mb-3" style="color: var(--primary); opacity: 0.5;"></i>
+        <h4 class="text-muted">No books found</h4>
+        <p class="text-muted">Try searching with different keywords</p>
+        <a href="bookCategory.html" class="btn btn-primary">
+            <i class="fas fa-book me-2"></i>Browse All Books
+        </a>
+    </div>
+</div>
+
+<!-- Scroll to Top -->
+<button id="ScrollUpBtn" title="Go to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+<script>
+    fetch('footer.html')
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById('footer-placeholder').innerHTML = data;
+            const footer = document.querySelector('.footer');
+            if (footer) footer.classList.add('show-footer');
+        });
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Main JS -->
+<script src="main.js"></script>
+
+<!-- Search Page Script -->
+<script>
+    // 30 Books Database
+    const allBooks = [
+        { id: 1, title: "What is Mental Illness?", author: "Richard J. McNally", price: 5, image: "Img/books/newArrival1.jpg", category: "Health", minDays: 5 },
+        { id: 2, title: "Raavan", author: "Amish Tripathi", price: 6, image: "Img/books/newArrival2.jpg", category: "Mythology", minDays: 5 },
+        { id: 3, title: "Life's Amazing Secrets", author: "Gaur Gopal Das", price: 4, image: "Img/books/newArrival3.jpg", category: "Self-Help", minDays: 3 },
+        { id: 4, title: "7 Seconds to Success", author: "Tom Connellan", price: 7, image: "Img/books/newArrival4.jpg", category: "Self-Help", minDays: 5 },
+        { id: 5, title: "Pride and Prejudice", author: "Jane Austen", price: 8, image: "Img/books/mostViewed1.png", category: "Classic", minDays: 7 },
+        { id: 6, title: "Rich Dad Poor Dad", author: "Robert Kiyosaki", price: 9, image: "Img/books/mostViewed2.png", category: "Finance", minDays: 5 },
+        { id: 7, title: "Black Orchid", author: "Neil Gaiman", price: 9, image: "Img/books/mostViewed3.jpg", category: "Comics", minDays: 5 },
+        { id: 8, title: "It Ends With Us", author: "Colleen Hoover", price: 9, image: "Img/books/mostViewed4.jpg", category: "Romance", minDays: 5 },
+        { id: 9, title: "The Alchemist", author: "Paulo Coelho", price: 6, image: "Img/books/fiction1.jpg", category: "Fiction", minDays: 5 },
+        { id: 10, title: "Harry Potter", author: "J.K. Rowling", price: 8, image: "Img/books/fiction2.jpg", category: "Fantasy", minDays: 7 },
+        { id: 11, title: "The Great Gatsby", author: "F. Scott Fitzgerald", price: 7, image: "Img/books/fiction1.jpg", category: "Classic", minDays: 5 },
+        { id: 12, title: "1984", author: "George Orwell", price: 6, image: "Img/books/fiction2.jpg", category: "Classic", minDays: 5 },
+        { id: 13, title: "Atomic Habits", author: "James Clear", price: 7, image: "Img/books/nonfiction1.jpg", category: "Self-Help", minDays: 5 },
+        { id: 14, title: "Sapiens", author: "Yuval Noah Harari", price: 9, image: "Img/books/nonfiction2.jpg", category: "History", minDays: 7 },
+        { id: 15, title: "Einstein Biography", author: "Walter Isaacson", price: 8, image: "Img/books/nonfiction1.jpg", category: "Biography", minDays: 5 },
+        { id: 16, title: "Charlie & Chocolate Factory", author: "Roald Dahl", price: 4, image: "Img/books/newArrival1.jpg", category: "Children", minDays: 3 },
+        { id: 17, title: "Diary of Wimpy Kid", author: "Jeff Kinney", price: 4, image: "Img/books/newArrival2.jpg", category: "Children", minDays: 3 },
+        { id: 18, title: "Gone Girl", author: "Gillian Flynn", price: 7, image: "Img/books/mostViewed3.jpg", category: "Thriller", minDays: 5 },
+        { id: 19, title: "The Da Vinci Code", author: "Dan Brown", price: 8, image: "Img/books/mostViewed4.jpg", category: "Thriller", minDays: 5 },
+        { id: 20, title: "Brief History of Time", author: "Stephen Hawking", price: 8, image: "Img/books/science1.jpg", category: "Science", minDays: 7 },
+        { id: 21, title: "Cosmos", author: "Carl Sagan", price: 7, image: "Img/books/science2.jpg", category: "Science", minDays: 5 },
+        { id: 22, title: "Zero to One", author: "Peter Thiel", price: 8, image: "Img/books/mostViewed2.png", category: "Business", minDays: 5 },
+        { id: 23, title: "Think and Grow Rich", author: "Napoleon Hill", price: 6, image: "Img/books/nonfiction1.jpg", category: "Business", minDays: 5 },
+        { id: 24, title: "Milk and Honey", author: "Rupi Kaur", price: 5, image: "Img/books/newArrival3.jpg", category: "Poetry", minDays: 3 },
+        { id: 25, title: "The Sun and Her Flowers", author: "Rupi Kaur", price: 5, image: "Img/books/newArrival4.jpg", category: "Poetry", minDays: 3 },
+        { id: 26, title: "IT", author: "Stephen King", price: 9, image: "Img/books/fiction1.jpg", category: "Horror", minDays: 7 },
+        { id: 27, title: "The Shining", author: "Stephen King", price: 8, image: "Img/books/fiction2.jpg", category: "Horror", minDays: 5 },
+        { id: 28, title: "Eat Pray Love", author: "Elizabeth Gilbert", price: 6, image: "Img/books/mostViewed1.png", category: "Travel", minDays: 5 },
+        { id: 29, title: "Salt Fat Acid Heat", author: "Samin Nosrat", price: 7, image: "Img/books/nonfiction2.jpg", category: "Cooking", minDays: 5 },
+        { id: 30, title: "Open - Andre Agassi", author: "Andre Agassi", price: 7, image: "Img/books/nonfiction1.jpg", category: "Sports", minDays: 5 }
+    ];
+
+    // Get search query from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const query = urlParams.get('q') || '';
+
+    // Display search query
+    document.getElementById('searchQuery').textContent = query || 'All Books';
+    document.getElementById('searchInput').value = query;
+
+    // Search function
+    function searchBooks(searchTerm) {
+        if (!searchTerm) return allBooks;
+        
+        const term = searchTerm.toLowerCase();
+        return allBooks.filter(book => 
+            book.title.toLowerCase().includes(term) ||
+            book.author.toLowerCase().includes(term) ||
+            book.category.toLowerCase().includes(term)
+        );
+    }
+
+    // Display results
+    function displayResults(books) {
+        const container = document.getElementById('resultsContainer');
+        const noResults = document.getElementById('noResults');
+        const resultCount = document.getElementById('resultCount');
+
+        resultCount.textContent = `${books.length} book${books.length !== 1 ? 's' : ''} found`;
+
+        if (books.length === 0) {
+            container.innerHTML = '';
+            noResults.style.display = 'block';
+            return;
+        }
+
+        noResults.style.display = 'none';
+        container.innerHTML = books.map((book, index) => `
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100" style="animation: fadeUp 0.5s ease ${index * 0.05}s both;">
+                    <img src="${book.image}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h6 class="fw-bold text-truncate" title="${book.title}">${book.title}</h6>
+                        <p class="small text-muted mb-1">By ${book.author}</p>
+                        <span class="badge mb-2" style="background: var(--secondary);">${book.category}</span>
+                        <p class="fw-bold mb-1" style="color: var(--primary);">₹${book.price}/day</p>
+                        <small class="text-muted d-block mb-2">Min: ${book.minDays} days</small>
+                        <a href="book-detail.html?id=${book.id}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-info-circle me-1"></i>View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Initial search
+    const results = searchBooks(query);
+    displayResults(results);
+
+    // Handle new search
+    document.getElementById('searchForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const newQuery = document.getElementById('searchInput').value.trim();
+        if (newQuery) {
+            window.location.href = `search.html?q=${encodeURIComponent(newQuery)}`;
+        }
+    });
+</script>
+
+<style>
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+</body>
+</html>

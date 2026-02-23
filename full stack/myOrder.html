@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Book Rental</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.0/css/all.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<div id="header-placeholder"></div>
+<script>
+    fetch('header.html')
+        .then(res => res.text())
+        .then(data => document.getElementById('header-placeholder').innerHTML = data);
+</script>
+
+<div class="container my-5">
+    <h1 class="page-title"><i class="fas fa-shopping-bag me-2"></i>My Orders</h1>
+    <hr class="page-divider">
+
+    <!-- Login Required Message -->
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow text-center p-5">
+                <i class="fas fa-lock fa-4x mb-4" style="color: var(--primary);"></i>
+                <h4 class="mb-3">Login Required</h4>
+                <p class="text-muted mb-4">Please login to view your orders and rental history.</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="SignIn.html" class="btn btn-primary px-4">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </a>
+                    <a href="register.html" class="btn btn-outline-primary px-4">
+                        <i class="fas fa-user-plus me-2"></i>Register
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="row mt-5">
+        <div class="col-12 text-center mb-4">
+            <h3 style="color: var(--primary);"><i class="fas fa-info-circle me-2"></i>How Ordering Works</h3>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center p-4">
+                <i class="fas fa-book fa-3x mb-3" style="color: var(--accent);"></i>
+                <h5>1. Browse Books</h5>
+                <p class="text-muted small">Explore our collection and find books you love</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center p-4">
+                <i class="fas fa-shopping-cart fa-3x mb-3" style="color: var(--accent);"></i>
+                <h5>2. Rent & Checkout</h5>
+                <p class="text-muted small">Select rental days and complete your order</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center p-4">
+                <i class="fas fa-truck fa-3x mb-3" style="color: var(--accent);"></i>
+                <h5>3. Get Delivered</h5>
+                <p class="text-muted small">Receive books at your doorstep</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-4">
+        <a href="bookCategory.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-book-open me-2"></i>Start Browsing Books
+        </a>
+    </div>
+</div>
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+<script>
+    fetch('footer.html')
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById('footer-placeholder').innerHTML = data;
+            const footer = document.querySelector('.footer');
+            if (footer) footer.classList.add('show-footer');
+        });
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Main JS -->
+<script src="main.js"></script>
+
+</body>
+</html>

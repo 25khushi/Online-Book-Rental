@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Categories | Book Rental</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<div id="header-placeholder"></div>
+<script>
+    fetch('header.html')
+        .then(res => res.text())
+        .then(data => document.getElementById('header-placeholder').innerHTML = data);
+</script>
+
+<!-- Page Layout -->
+<div class="container-fluid" style="margin-top: 10px;">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <aside class="col-lg-2 col-md-3 px-0">
+            <div id="sidebar" class="p-3">
+                <h3 class="mb-4"><i class="fas fa-list me-2"></i>Categories</h3>
+                <ul id="categoryList" class="nav flex-column"></ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="col-lg-10 col-md-9 p-4">
+            <h1 class="page-title mb-2"><i class="fas fa-book-open me-2"></i>Browse Books</h1>
+            <p class="text-center text-muted mb-4">Click on a category to filter books</p>
+            <hr class="page-divider">
+            
+            <div id="bookContainer" class="row g-4"></div>
+        </main>
+
+    </div>
+</div>
+
+<!-- Scroll to Top -->
+<button id="ScrollUpBtn" title="Go to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+<script>
+    fetch('footer.html')
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById('footer-placeholder').innerHTML = data;
+            const footer = document.querySelector('.footer');
+            if (footer) footer.classList.add('show-footer');
+        });
+</script>
+
+<!-- Book Data & Logic -->
+<script>
+    const categories = [
+        { name: "All", icon: "fa-layer-group" },
+        { name: "Fiction", icon: "fa-book" },
+        { name: "Classic", icon: "fa-landmark" },
+        { name: "Romance", icon: "fa-heart" },
+        { name: "Thriller", icon: "fa-user-secret" },
+        { name: "Horror", icon: "fa-ghost" },
+        { name: "Fantasy", icon: "fa-dragon" },
+        { name: "Mythology", icon: "fa-om" },
+        { name: "Self-Help", icon: "fa-brain" },
+        { name: "Biography", icon: "fa-user" },
+        { name: "History", icon: "fa-scroll" },
+        { name: "Science", icon: "fa-flask" },
+        { name: "Business", icon: "fa-briefcase" },
+        { name: "Finance", icon: "fa-coins" },
+        { name: "Children", icon: "fa-child" },
+        { name: "Poetry", icon: "fa-feather" },
+        { name: "Comics", icon: "fa-mask" },
+        { name: "Travel", icon: "fa-plane" },
+        { name: "Cooking", icon: "fa-utensils" },
+        { name: "Sports", icon: "fa-football-ball" },
+        { name: "Health", icon: "fa-heartbeat" }
+    ];
+
+    const books = [
+        { id: 1, title: "What is Mental Illness?", category: "Health", image: "Img/books/newArrival1.jpg", price: 5, minDays: 5 },
+        { id: 2, title: "Raavan", category: "Mythology", image: "Img/books/newArrival2.jpg", price: 6, minDays: 5 },
+        { id: 3, title: "Life's Amazing Secrets", category: "Self-Help", image: "Img/books/newArrival3.jpg", price: 4, minDays: 3 },
+        { id: 4, title: "7 Seconds to Success", category: "Self-Help", image: "Img/books/newArrival4.jpg", price: 7, minDays: 5 },
+        { id: 5, title: "Pride and Prejudice", category: "Classic", image: "Img/books/mostViewed1.png", price: 8, minDays: 7 },
+        { id: 6, title: "Rich Dad Poor Dad", category: "Finance", image: "Img/books/mostViewed2.png", price: 9, minDays: 5 },
+        { id: 7, title: "Black Orchid", category: "Comics", image: "Img/books/mostViewed3.jpg", price: 9, minDays: 5 },
+        { id: 8, title: "It Ends With Us", category: "Romance", image: "Img/books/mostViewed4.jpg", price: 9, minDays: 5 },
+        { id: 9, title: "The Alchemist", category: "Fiction", image: "Img/books/fiction1.jpg", price: 6, minDays: 5 },
+        { id: 10, title: "Harry Potter", category: "Fantasy", image: "Img/books/fiction2.jpg", price: 8, minDays: 7 },
+        { id: 11, title: "The Great Gatsby", category: "Classic", image: "Img/books/fiction1.jpg", price: 7, minDays: 5 },
+        { id: 12, title: "1984", category: "Classic", image: "Img/books/fiction2.jpg", price: 6, minDays: 5 },
+        { id: 13, title: "Atomic Habits", category: "Self-Help", image: "Img/books/nonfiction1.jpg", price: 7, minDays: 5 },
+        { id: 14, title: "Sapiens", category: "History", image: "Img/books/nonfiction2.jpg", price: 9, minDays: 7 },
+        { id: 15, title: "Einstein Biography", category: "Biography", image: "Img/books/nonfiction1.jpg", price: 8, minDays: 5 },
+        { id: 16, title: "Charlie & Chocolate Factory", category: "Children", image: "Img/books/newArrival1.jpg", price: 4, minDays: 3 },
+        { id: 17, title: "Diary of Wimpy Kid", category: "Children", image: "Img/books/newArrival2.jpg", price: 4, minDays: 3 },
+        { id: 18, title: "Gone Girl", category: "Thriller", image: "Img/books/mostViewed3.jpg", price: 7, minDays: 5 },
+        { id: 19, title: "The Da Vinci Code", category: "Thriller", image: "Img/books/mostViewed4.jpg", price: 8, minDays: 5 },
+        { id: 20, title: "Brief History of Time", category: "Science", image: "Img/books/science1.jpg", price: 8, minDays: 7 },
+        { id: 21, title: "Cosmos", category: "Science", image: "Img/books/science2.jpg", price: 7, minDays: 5 },
+        { id: 22, title: "Zero to One", category: "Business", image: "Img/books/mostViewed2.png", price: 8, minDays: 5 },
+        { id: 23, title: "Think and Grow Rich", category: "Business", image: "Img/books/nonfiction1.jpg", price: 6, minDays: 5 },
+        { id: 24, title: "Milk and Honey", category: "Poetry", image: "Img/books/newArrival3.jpg", price: 5, minDays: 3 },
+        { id: 25, title: "The Sun and Her Flowers", category: "Poetry", image: "Img/books/newArrival4.jpg", price: 5, minDays: 3 },
+        { id: 26, title: "IT", category: "Horror", image: "Img/books/fiction1.jpg", price: 9, minDays: 7 },
+        { id: 27, title: "The Shining", category: "Horror", image: "Img/books/fiction2.jpg", price: 8, minDays: 5 },
+        { id: 28, title: "Eat Pray Love", category: "Travel", image: "Img/books/mostViewed1.png", price: 6, minDays: 5 },
+        { id: 29, title: "Salt Fat Acid Heat", category: "Cooking", image: "Img/books/nonfiction2.jpg", price: 7, minDays: 5 },
+        { id: 30, title: "Open - Andre Agassi", category: "Sports", image: "Img/books/nonfiction1.jpg", price: 7, minDays: 5 }
+    ];
+
+    const categoryList = document.getElementById("categoryList");
+    const bookContainer = document.getElementById("bookContainer");
+
+    // Create category buttons
+    categories.forEach((cat, index) => {
+        const li = document.createElement("li");
+        li.className = "nav-item";
+        li.innerHTML = `
+            <a class="nav-link ${index === 0 ? 'active' : ''}" href="#">
+                <i class="fas ${cat.icon} me-2"></i>${cat.name}
+            </a>
+        `;
+
+        li.addEventListener("click", (e) => {
+            e.preventDefault();
+            document.querySelectorAll("#categoryList .nav-link").forEach(link => link.classList.remove("active"));
+            li.querySelector(".nav-link").classList.add("active");
+            filterBooks(cat.name);
+        });
+
+        categoryList.appendChild(li);
+    });
+
+    function displayBooks(list) {
+        bookContainer.innerHTML = "";
+        
+        if (list.length === 0) {
+            bookContainer.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">No books found</h4>
+                </div>
+            `;
+            return;
+        }
+
+        list.forEach((book, index) => {
+            const col = document.createElement("div");
+            col.className = "col-6 col-md-4 col-lg-3";
+            col.innerHTML = `
+                <div class="card shadow h-100">
+                    <img src="${book.image}" class="card-img-top" alt="${book.title}" style="height: 200px; object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h6 class="fw-bold text-truncate">${book.title}</h6>
+                        <span class="badge mb-2" style="background: var(--secondary);">${book.category}</span>
+                        <p class="fw-bold mb-1" style="color: var(--primary);">₹${book.price}/day</p>
+                        <small class="text-muted">Min: ${book.minDays} days</small>
+                        <br>
+                        <a href="book-detail.html?id=${book.id}" class="btn btn-primary btn-sm mt-2">
+                            <i class="fas fa-info-circle me-1"></i>Details
+                        </a>
+                    </div>
+                </div>
+            `;
+            bookContainer.appendChild(col);
+        });
+    }
+
+    function filterBooks(category) {
+        if (category === "All") {
+            displayBooks(books);
+        } else {
+            displayBooks(books.filter(b => b.category === category));
+        }
+    }
+
+    // Initial display
+    displayBooks(books);
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Main JS -->
+<script src="main.js"></script>
+
+</body>
+</html>

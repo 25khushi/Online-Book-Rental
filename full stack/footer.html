@@ -1,0 +1,78 @@
+<!-- FOOTER -->
+<footer class="footer text-white text-center py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3 mb-md-0 text-md-start">
+                <h5>Book Rental</h5>
+                <p class="small mb-0">Read More, Spend Less!</p>
+            </div>
+            <div class="col-md-4 mb-3 mb-md-0">
+                <h6>Quick Links</h6>
+                <a href="index.html" class="me-2">Home</a> |
+                <a href="bookCategory.html" class="mx-2">Categories</a> |
+                <a href="contactUs.html" class="mx-2">Contact</a> |
+                <a href="TermsAndCondition.html" class="ms-2">Terms & Conditions</a>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <h6>Follow Us</h6>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr style="border-color: rgba(255,255,255,0.2); margin: 1rem 0;">
+        <p class="mb-0 small">&copy; 2026 Book Rental. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<style>
+.footer {
+    background: linear-gradient(135deg, #6B7A8F 0%, #5A6B7D 100%);
+    margin-top: auto;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.footer.show-footer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.footer a {
+    color: #C4A574;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #D4B894;
+}
+
+.footer .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    margin: 0 4px;
+    transition: all 0.3s ease;
+}
+
+.footer .social-icons a:hover {
+    background: #C4A574;
+    color: #2C2C2C;
+    transform: translateY(-3px);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const footer = document.querySelector('.footer');
+    if (footer) setTimeout(() => footer.classList.add('show-footer'), 300);
+});
+</script>

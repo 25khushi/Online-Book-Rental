@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Details | Book Rental</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.0/css/all.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<div id="header-placeholder"></div>
+<script>
+    fetch('header.html')
+        .then(res => res.text())
+        .then(data => document.getElementById('header-placeholder').innerHTML = data);
+</script>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+
+            <div class="card shadow p-4">
+                <div class="row g-4">
+
+                    <!-- Book Image -->
+                    <div class="col-md-4 text-center">
+                        <img id="bookImage" class="img-fluid rounded shadow" style="max-height: 300px; object-fit: cover;">
+                    </div>
+
+                    <!-- Book Info -->
+                    <div class="col-md-8">
+                        <h3 id="bookTitle" class="fw-bold" style="color: var(--primary);"></h3>
+                        <p id="bookAuthor" class="text-muted"></p>
+                        <p class="fw-bold fs-5" id="bookPrice" style="color: var(--accent);"></p>
+                        <p id="bookDesc" class="text-secondary"></p>
+
+                        <hr>
+
+                        <p class="fw-bold">
+                            <i class="fas fa-calendar-day me-2"></i>Minimum Rent Days: 
+                            <span id="minDays" class="badge" style="background: var(--primary);"></span>
+                        </p>
+
+                        <!-- Days Selector -->
+                        <div class="d-flex align-items-center gap-3 my-3">
+                            <span class="fw-bold">Select Days:</span>
+                            <button class="btn btn-outline-secondary btn-sm" onclick="changeDays(-1)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span id="rentDays" class="fw-bold fs-5 px-3"></span>
+                            <button class="btn btn-outline-secondary btn-sm" onclick="changeDays(1)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+
+                        <!-- Minimum Days Warning -->
+                        <div id="minDaysWarning" class="alert alert-warning py-2" style="display: none;">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <span>Minimum days required!</span>
+                        </div>
+
+                        <p class="fw-bold fs-5 mt-3">
+                            <i class="fas fa-rupee-sign me-2"></i>Total Rent: 
+                            <span id="totalPrice" style="color: var(--primary);"></span>
+                        </p>
+
+                        <div class="d-flex gap-3 mt-4">
+                            <button class="btn btn-primary btn-lg" onclick="rentBook()">
+                                <i class="fas fa-shopping-cart me-2"></i>Rent Now
+                            </button>
+                            <a href="index.html" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left me-2"></i>Back
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+<script>
+    fetch('footer.html')
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById('footer-placeholder').innerHTML = data;
+            const footer = document.querySelector('.footer');
+            if (footer) footer.classList.add('show-footer');
+        });
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Main JS -->
+<script src="main.js"></script>
+
+</body>
+</html>

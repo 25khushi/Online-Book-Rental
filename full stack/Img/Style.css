@@ -1,0 +1,509 @@
+/* ================= GLOBAL RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ================= DARK MODE ================= */
+body.dark-mode {
+    background-color: #0f1220;
+    color: #eaeaf0;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    transition: background 0.3s ease;
+}
+
+body.dark-mode .navbar {
+    background-color: #161a2b !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none !important;
+}
+
+/* ===============================
+   SKELETON LOADER
+================================ */
+.skeleton {
+    background: linear-gradient(90deg, #ddd, #f5f5f5, #ddd);
+    background-size: 200% 100%;
+    animation: skeleton 1.2s infinite;
+}
+
+@keyframes skeleton {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton-img {
+    height: 300px;
+    border-radius: 8px;
+}
+
+/* ===============================
+   3D FLIP CARD
+================================ */
+.card {
+    perspective: 1000px;
+}
+
+.card-inner {
+    position: relative;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    backface-visibility: hidden;
+}
+
+.card-back {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: rotateY(180deg);
+}
+
+/* ===============================
+   TYPING TEXT
+================================ */
+.typing {
+    border-right: 3px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* ===============================
+   ADD TO CART
+================================ */
+.cart-btn.added {
+    background: green !important;
+}
+
+/* ===============================
+   MOBILE SWIPE
+================================ */
+.card {
+    transition: transform 0.3s;
+}
+
+/* ================= CAROUSEL ================= */
+.carousel,
+.carousel-item,
+.carousel-item img {
+    height: 50vh;
+}
+
+.carousel-item img {
+    object-fit: cover;
+}
+
+.carousel-caption {
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(5px);
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+/* ================= BOOK CARDS ================= */
+.card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: none;
+    background: #ffffff;
+    cursor: pointer;
+
+    transition:
+        transform 0.45s cubic-bezier(.4,.2,.2,1),
+        box-shadow 0.45s ease;
+}
+
+/* Hover lift + glow */
+.card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* Image zoom */
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.08);
+}
+
+/* ================= CARD OVERLAY ================= */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(99,102,241,0.9),
+        rgba(59,130,246,0.9)
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+
+    transition: all 0.4s ease;
+}
+
+.card:hover .overlay {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.overlay p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+/* ================= BUTTONS ================= */
+.btn-info-custom {
+    background: linear-gradient(135deg, #6366f1, #3b82f6);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.6rem 1.3rem;
+    border-radius: 50px;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-info-custom:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(99,102,241,0.5);
+}
+
+/* ================= DARK MODE – BOOK CARDS ================= */
+body.dark-mode .card {
+    background: #1a1f38;
+    color: #eaeaf0;
+}
+
+body.dark-mode .overlay {
+    background: linear-gradient(
+        135deg,
+        rgba(129,140,248,0.95),
+        rgba(59,130,246,0.95)
+    );
+}
+
+/* ================= MODAL ANIMATION ================= */
+.modal.fade .modal-dialog {
+    transform: translateY(-60px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.modal.fade.show .modal-dialog {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ================= LOGIN & REGISTER ================= */
+.login-card,
+.register-card {
+    max-width: 450px;
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 18px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    margin: 5% auto;
+    animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-card h2,
+.register-card h2 {
+    color: #6366f1;
+    font-weight: 700;
+}
+
+body.dark-mode .login-card,
+body.dark-mode .register-card {
+    background: #161a2b;
+    color: #f1f1f1;
+}
+
+body.dark-mode input {
+    background: #232851;
+    color: #fff;
+    border-color: #3b3f6b;
+}
+
+/* ================= FOOTER ================= */
+#footer {
+    background: #404040;
+    color: #fff;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* ================= SCROLL TO TOP ================= */
+#ScrollUpBtn {
+    position: fixed;
+    right: 2%;
+    bottom: 4%;
+    height: 2.7rem;
+    width: 2.7rem;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #6366f1, #3b82f6);
+    color: #fff;
+    display: none;
+    cursor: pointer;
+}
+
+/* ================= DARK MODE BUTTON ================= */
+#dark-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#dark-btn button {
+    border-radius: 50%;
+    padding: 0.6rem;
+}
+/* =========================
+   NAVBAR BASE ANIMATION
+========================= */
+.navbar {
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Slight glow on hover */
+.navbar:hover {
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   NAV LINKS – COLOR FILL EFFECT
+========================= */
+.navbar-nav .nav-link {
+    position: relative;
+    color: #ffffff !important;
+    font-weight: 500;
+    padding: 8px 15px;
+    transition: color 0.4s ease, transform 0.3s ease;
+}
+
+/* underline fill */
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #0d6efd; /* blue */
+    transition: width 0.4s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #0d6efd !important;
+    transform: translateY(-2px);
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+/* =========================
+   ICON ANIMATION
+========================= */
+.navbar-nav .nav-link i {
+    margin-right: 5px;
+    transition: transform 0.4s ease;
+}
+
+.navbar-nav .nav-link:hover i {
+    transform: rotate(-10deg) scale(1.2);
+}
+
+/* =========================
+   DROPDOWN ANIMATION
+========================= */
+.dropdown-menu {
+    animation: dropdownFade 0.4s ease;
+    border-radius: 10px;
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   SEARCH BAR ANIMATION
+========================= */
+#searchBar input {
+    transition: all 0.4s ease;
+}
+
+#searchBar input:focus {
+    box-shadow: 0 0 10px rgba(13, 110, 253, 0.6);
+    transform: scale(1.02);
+}
+
+.search-btn {
+    background: transparent;
+    border: 1px solid white;
+    transition: background 0.4s ease, transform 0.3s ease;
+}
+
+.search-btn:hover {
+    background: #0d6efd;
+    transform: scale(1.1);
+}
+
+/* =========================
+   LOGIN BUTTON ANIMATION
+========================= */
+.login-btn {
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s ease, transform 0.3s ease;
+}
+
+/* color fill animation */
+.login-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #0d6efd;
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.login-btn:hover::before {
+    left: 0;
+}
+
+.login-btn:hover {
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   BRAND LOGO HOVER
+========================= */
+.navbar-brand img {
+    transition: transform 0.4s ease;
+}
+
+.navbar-brand img:hover {
+    transform: rotate(-2deg) scale(1.08);
+}
+
+
+.footer {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.footer.show-footer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.footer a {
+    color: #fff;
+    text-decoration: none;
+    position: relative;
+}
+
+.footer a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background: linear-gradient(90deg,#0d6efd,#7a777f);
+    transition: width 0.4s;
+}
+
+.footer a:hover {
+    color: #0b0b0b;
+}
+
+.footer a:hover::after {
+    width: 100%;
+}
+
+.social-icons a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    margin: 0 6px;
+    transition: all 0.4s;
+}
+
+.social-icons a:hover {
+    background: #1f1f1f;
+    transform: translateY(-6px) scale(1.15);
+}

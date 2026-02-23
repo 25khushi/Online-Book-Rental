@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Recommended Books | Book Rental</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://use.fontawesome.com/releases/v5.13.0/css/all.css"
+    />
+
+    <!-- Main site CSS (so colors match your theme) -->
+    <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+    <!-- Header from existing site -->
+    <div id="header-placeholder"></div>
+    <script>
+        fetch("header.html")
+            .then((res) => res.text())
+            .then((data) => {
+                document.getElementById("header-placeholder").innerHTML = data;
+            });
+    </script>
+
+    <div class="container my-5">
+        <h1 class="page-title">
+            <i class="fas fa-thumbs-up me-2"></i>React Recommended Books
+        </h1>
+        <hr class="page-divider" />
+
+        <p class="text-muted mb-4">
+            This section is built with <strong>React</strong>. You can search and filter
+            recommended books and open the detail page using your existing
+            <code>book-detail.html?id=...</code> logic.
+        </p>
+
+        <!-- React root -->
+        <div id="react-root"></div>
+    </div>
+
+    <!-- Footer from existing site -->
+    <div id="footer-placeholder"></div>
+    <script>
+        fetch("footer.html")
+            .then((res) => res.text())
+            .then((data) => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+                const footer = document.querySelector(".footer");
+                if (footer) footer.classList.add("show-footer");
+            });
+    </script>
+
+    <!-- React + ReactDOM via CDN -->
+    <script
+        crossorigin
+        src="https://unpkg.com/react@17/umd/react.development.js"
+    ></script>
+    <script
+        crossorigin
+        src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"
+    ></script>
+    <!-- Babel to compile JSX in the browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- React widget code -->
+    <script type="text/babel">
+        const books = [
+            {
+                id: 1,
+                title: "What is Mental Illness?",
+                author: "Richard J. McNally",
+                price: 5,
+                category: "Health",
+            },
+            {
+                id: 2,
+                title: "Raavan",
+                author: "Amish Tripathi",
+                price: 6,
+                category: "Mythology",
+            },
+            {
+                id: 3,
+                title: "Life's Amazing Secrets",
+                author: "Gaur Gopal Das",
+                price: 4,
+                category: "Self-Help",
+            },
+            {
+                id: 4,
+                title: "7 Seconds to Success",
+                author: "Tom Connellan",
+                price: 7,
+                category: "Self-Help",
+            },
+            {
+                id: 5,
+                title: "Pride and Prejudice",
+                author: "Jane Austen",
+                price: 8,
+                category: "Classic",
+            },
+            {
+                id: 6,
+                title: "Rich Dad Poor Dad",
+                author: "Robert Kiyosaki",
+                price: 9,
+                category: "Finance",
+            },
+        ];
+
+        const categories = [
+            "All",
+            "Health",
+            "Mythology",
+            "Self-Help",
+            "Classic",
+            "Finance",
+        ];
+
+        function RecommendedBooks() {
+            const [search, setSearch] = React.useState("");
+            const [category, setCategory] = React.useState("All");
+
+            const filteredBooks = React.useMemo(() => {
+                const term = search.trim().toLowerCase();
+                return books.filter((b) => {
+                    const matchesText =
+                        !term ||
+                        b.title.toLowerCase().includes(term) ||
+                        b.author.toLowerCase().includes(term);
+                    const matchesCategory =
+                        category === "All" || b.category === category;
+                    return matchesText && matchesCategory;
+                });
+            }, [search, category]);
+
+            const goToDetails = (id) => {
+                window.location.href = `book-detail.html?id=${id}`;
+            };
+
+            return (
+                <div className="card shadow p-3">
+                    <h4
+                        className="fw-bold mb-3"
+                        style={{ color: "var(--primary)" }}
+                    >
+                        <i className="fas fa-thumbs-up me-2" />
+                        Recommended For You (React)
+                    </h4>
+
+                    {/* Filters */}
+                    <div className="row g-2 mb-3">
+                        <div className="col-12 col-md-6">
+                            <input
+                                type="text"
+                                className="form-control"
+                                placeholder="Search by title or author..."
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                            />
+                        </div>
+                        <div className="col-12 col-md-6">
+                            <select
+                                className="form-select"
+                                value={category}
+                                onChange={(e) => setCategory(e.target.value)}
+                            >
+                                {categories.map((c) => (
+                                    <option key={c} value={c}>
+                                        {c === "All" ? "All Categories" : c}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                    </div>
+
+                    {/* List */}
+                    {filteredBooks.length === 0 ? (
+                        <p className="text-muted small mb-0">
+                            No books found. Try a different search or category.
+                        </p>
+                    ) : (
+                        <ul className="list-group list-group-flush">
+                            {filteredBooks.map((b) => (
+                                <li
+                                    key={b.id}
+                                    className="list-group-item d-flex justify-content-between align-items-center"
+                                >
+                                    <div>
+                                        <div className="fw-bold">{b.title}</div>
+                                        <div className="small text-muted">
+                                            By {b.author} • {b.category}
+                                        </div>
+                                        <div
+                                            className="small"
+                                            style={{ color: "var(--accent)" }}
+                                        >
+                                            ₹{b.price}/day
+                                        </div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        className="btn btn-sm btn-primary"
+                                        onClick={() => goToDetails(b.id)}
+                                    >
+                                        <i className="fas fa-info-circle me-1" />
+                                        View
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            );
+        }
+
+        ReactDOM.render(
+            <RecommendedBooks />,
+            document.getElementById("react-root")
+        );
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
