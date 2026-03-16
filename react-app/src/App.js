@@ -14,6 +14,7 @@ import ThankYou from './pages/ThankYou';
 import AboutUs from './pages/AboutUs';
 import ContactUs from './pages/ContactUs';
 import TermsAndConditions from './pages/TermsAndConditions';
+import MyRentals from './pages/MyRentals';
 import './styles/Style.css';
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
                         <Route path="/categories" element={<Categories />} />
                         <Route path="/book/:id" element={<BookDetail />} />
                         <Route path="/checkout" element={<Checkout />} />
+                        <Route path="/my-rentals" element={<MyRentals />} />
                         <Route path="/login" element={<Login />} />
                         <Route path="/register" element={<Register />} />
                         <Route path="/search" element={<Search />} />

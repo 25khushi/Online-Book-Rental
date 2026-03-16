@@ -91,9 +91,8 @@ const Checkout = () => {
                                     <div className="text-center mb-3">
                                         <img 
                                             src={bookData.image} 
-                                            className="img-fluid rounded shadow" 
+                                            className="img-fluid rounded shadow checkout-book-img" 
                                             alt={bookData.title}
-                                            style={{ maxHeight: '200px', objectFit: 'cover' }}
                                         />
                                     </div>
                                 )}

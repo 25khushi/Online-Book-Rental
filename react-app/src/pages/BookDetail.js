@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getBookById } from '../data/books';
+import { addToCart } from '../utils/cart';
 
 const BookDetail = () => {
     const { id } = useParams();
@@ -34,7 +35,7 @@ const BookDetail = () => {
             return;
         }
 
-        const checkoutData = {
+        const cartItem = {
             id: book.id,
             title: book.title,
             author: book.author,
@@ -45,8 +46,8 @@ const BookDetail = () => {
             desc: book.desc
         };
 
-        localStorage.setItem('checkoutBook', JSON.stringify(checkoutData));
-        navigate('/checkout');
+        addToCart(cartItem);
+        navigate('/my-rentals');
     };
 
     const totalPrice = rentDays * book.price;
@@ -61,9 +62,8 @@ const BookDetail = () => {
                             <div className="col-md-4 text-center">
                                 <img 
                                     src={book.image} 
-                                    className="img-fluid rounded shadow" 
+                                    className="img-fluid rounded shadow book-detail-img" 
                                     alt={book.title}
-                                    style={{ maxHeight: '300px', objectFit: 'cover' }}
                                 />
                             </div>
 

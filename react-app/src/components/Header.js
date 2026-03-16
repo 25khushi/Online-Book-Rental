@@ -50,6 +50,11 @@ const Header = () => {
                             </Link>
                         </li>
                         <li className="nav-item">
+                            <Link className="nav-link" to="/my-rentals">
+                                <i className="fas fa-shopping-bag me-1"></i>My Rentals
+                            </Link>
+                        </li>
+                        <li className="nav-item">
                             <Link className="nav-link" to="/about">
                                 <i className="fas fa-users me-1"></i>About
                             </Link>
