@@ -88,21 +88,32 @@ const BookDetail = () => {
                                 </p>
 
                                 {/* Days Selector */}
-                                <div className="d-flex align-items-center gap-3 my-3">
-                                    <span className="fw-bold">Select Days:</span>
-                                    <button 
-                                        className="btn btn-outline-secondary btn-sm" 
-                                        onClick={() => changeDays(-1)}
-                                    >
-                                        <i className="fas fa-minus"></i>
-                                    </button>
-                                    <span className="fw-bold fs-5 px-3">{rentDays}</span>
-                                    <button 
-                                        className="btn btn-outline-secondary btn-sm" 
-                                        onClick={() => changeDays(1)}
-                                    >
-                                        <i className="fas fa-plus"></i>
-                                    </button>
+                                <div className="days-stepper my-3">
+                                    <div className="days-stepper-label fw-bold">Select Days</div>
+                                    <div className="days-stepper-control" role="group" aria-label="Select rental days">
+                                        <button
+                                            type="button"
+                                            className="days-stepper-btn"
+                                            onClick={() => changeDays(-1)}
+                                            aria-label="Decrease days"
+                                        >
+                                            <i className="fas fa-minus"></i>
+                                        </button>
+                                        <div className="days-stepper-value" aria-live="polite">
+                                            {rentDays}
+                                        </div>
+                                        <button
+                                            type="button"
+                                            className="days-stepper-btn"
+                                            onClick={() => changeDays(1)}
+                                            aria-label="Increase days"
+                                        >
+                                            <i className="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <div className="days-stepper-hint text-muted small">
+                                        Minimum {book.minDays} days
+                                    </div>
                                 </div>
 
                                 {/* Minimum Days Warning */}

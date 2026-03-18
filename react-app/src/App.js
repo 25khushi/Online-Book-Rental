@@ -15,6 +15,9 @@ import AboutUs from './pages/AboutUs';
 import ContactUs from './pages/ContactUs';
 import TermsAndConditions from './pages/TermsAndConditions';
 import MyRentals from './pages/MyRentals';
+import MyOrders from './pages/MyOrders';
+import RequireAuth from './components/RequireAuth';
+import SocialLogin from './pages/SocialLogin';
 import './styles/Style.css';
 
 function App() {
@@ -27,9 +30,18 @@ function App() {
                         <Route path="/" element={<Home />} />
                         <Route path="/categories" element={<Categories />} />
                         <Route path="/book/:id" element={<BookDetail />} />
-                        <Route path="/checkout" element={<Checkout />} />
+                        <Route
+                            path="/rental"
+                            element={
+                                <RequireAuth>
+                                    <Checkout />
+                                </RequireAuth>
+                            }
+                        />
                         <Route path="/my-rentals" element={<MyRentals />} />
+                        <Route path="/my-orders" element={<MyOrders />} />
                         <Route path="/login" element={<Login />} />
+                        <Route path="/login/:provider" element={<SocialLogin />} />
                         <Route path="/register" element={<Register />} />
                         <Route path="/search" element={<Search />} />
                         <Route path="/thankyou" element={<ThankYou />} />

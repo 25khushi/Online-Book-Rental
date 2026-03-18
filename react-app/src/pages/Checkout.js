@@ -1,9 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { clearCart, getCart } from '../utils/cart';
+import { apiPost } from '../utils/api';
 
 const Checkout = () => {
     const navigate = useNavigate();
-    const [bookData, setBookData] = useState(null);
+    const [items, setItems] = useState([]);
+    const didInitRef = useRef(false);
     const [formData, setFormData] = useState({
         fullName: '',
         mobile: '',
@@ -17,23 +20,46 @@ const Checkout = () => {
     const [errors, setErrors] = useState({});
 
     useEffect(() => {
-        const storedData = localStorage.getItem('checkoutBook');
-        if (storedData) {
-            setBookData(JSON.parse(storedData));
+        if (didInitRef.current) return;
+        didInitRef.current = true;
+
+        const storedSingle = localStorage.getItem('checkoutBook');
+        const fromCart = localStorage.getItem('rentalCart') === '1';
+
+        if (storedSingle) {
+            setItems([JSON.parse(storedSingle)]);
             localStorage.removeItem('checkoutBook');
-        } else {
-            navigate('/');
+            localStorage.removeItem('rentalCart');
+            return;
         }
+
+        if (fromCart) {
+            const cart = getCart();
+            if (cart.length === 0) {
+                navigate('/my-rentals');
+                return;
+            }
+            setItems(cart);
+            localStorage.removeItem('rentalCart');
+            return;
+        }
+
+        navigate('/');
     }, [navigate]);
 
-    if (!bookData) return null;
+    const summary = useMemo(() => {
+        const itemSummaries = items.map((x) => {
+            const days = x.days || x.minDays || 1;
+            const rent = (x.price || 0) * days;
+            const total = rent;
+            return { ...x, days, rent, total };
+        });
+        const totalRent = itemSummaries.reduce((sum, x) => sum + x.rent, 0);
+        const grandTotal = totalRent;
+        return { itemSummaries, totalRent, grandTotal };
+    }, [items]);
 
-    const rentPrice = bookData.price;
-    const days = bookData.days || bookData.minDays || 5;
-    const totalRent = rentPrice * days;
-    const deposit = Math.max(200, Math.round(totalRent * 0.3));
-    const mrp = Math.round(totalRent * 3);
-    const totalPrice = totalRent + deposit;
+    if (items.length === 0) return null;
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -62,8 +88,42 @@ const Checkout = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         if (validateForm()) {
-            alert('Order placed successfully!');
-            navigate('/thankyou');
+            const payload = {
+                paymentMethod: formData.paymentMethod,
+                customer: {
+                    fullName: formData.fullName,
+                    mobile: formData.mobile,
+                    address1: formData.address1,
+                    address2: formData.address2,
+                    city: formData.city,
+                    state: formData.state,
+                    pincode: formData.pincode,
+                },
+                items: summary.itemSummaries.map((x) => ({
+                    id: x.id,
+                    title: x.title,
+                    author: x.author,
+                    days: x.days,
+                    pricePerDay: x.price,
+                    rent: x.rent,
+                    total: x.total,
+                    image: x.image,
+                })),
+                totals: {
+                    totalRent: summary.totalRent,
+                    grandTotal: summary.grandTotal,
+                }
+            };
+
+            apiPost("/api/orders", payload)
+                .then(() => {
+                    clearCart();
+                    alert('Rental confirmed successfully!');
+                    navigate('/my-orders');
+                })
+                .catch((e) => {
+                    alert(e?.message || "Failed to save order to database. Is the server running?");
+                });
         }
     };
 
@@ -72,8 +132,9 @@ const Checkout = () => {
             <div className="container my-5">
                 <div className="py-4 text-center">
                     <h1 className="page-title">
-                        <i className="fas fa-shopping-cart me-2"></i>Checkout
+                        <i className="fas fa-clipboard-list me-2"></i>Rental Details
                     </h1>
+                            <div className="text-muted">Step 2: Enter your details</div>
                     <hr className="page-divider" />
                 </div>
 
@@ -82,69 +143,52 @@ const Checkout = () => {
                         <div className="card shadow sticky-top" style={{ top: '90px' }}>
                             <div className="card-header bg-primary text-white">
                                 <h5 className="mb-0">
-                                    <i className="fas fa-book me-2"></i>Your Book
+                                    <i className="fas fa-receipt me-2"></i>Bill Summary
                                 </h5>
                             </div>
 
                             <div className="card-body">
-                                {bookData.image && (
-                                    <div className="text-center mb-3">
-                                        <img 
-                                            src={bookData.image} 
-                                            className="img-fluid rounded shadow checkout-book-img" 
-                                            alt={bookData.title}
-                                        />
-                                    </div>
-                                )}
-
-                                <h5 className="text-center fw-bold mb-3">{bookData.title}</h5>
-                                <p className="text-center text-muted mb-3">
-                                    By {bookData.author}
-                                </p>
+                                <div className="checkout-items">
+                                    {summary.itemSummaries.map((x) => (
+                                        <div key={x.id} className="checkout-item">
+                                            <div className="checkout-item-left">
+                                                <img
+                                                    src={x.image}
+                                                    className="rounded checkout-book-thumb"
+                                                    alt={x.title}
+                                                />
+                                            </div>
+                                            <div className="checkout-item-right">
+                                                <div className="fw-bold small">{x.title}</div>
+                                                <div className="text-muted small">{x.days} days • ₹{x.price}/day</div>
+                                                <div className="d-flex justify-content-between small mt-1">
+                                                    <span className="text-muted">Rent total</span>
+                                                    <span className="fw-bold">₹{x.total}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
 
                                 <hr />
 
-                                <div className="mb-3">
-                                    <p className="mb-2">
-                                        <i className="fas fa-user me-2"></i><strong>Author:</strong> {bookData.author}
-                                    </p>
-                                    <p className="mb-2">
-                                        <i className="fas fa-tag me-2"></i><strong>MRP:</strong>{' '}
-                                        ₹<span className="text-decoration-line-through">{mrp}</span>
-                                    </p>
-                                    <p className="mb-2">
-                                        <i className="fas fa-rupee-sign me-2"></i><strong>Rent Price:</strong>{' '}
-                                        ₹{rentPrice} / day
-                                    </p>
-                                    <p className="mb-2">
-                                        <i className="fas fa-calendar-alt me-2"></i><strong>Rental Days:</strong>{' '}
-                                        {days} days
-                                    </p>
-                                    <p className="mb-2">
-                                        <i className="fas fa-calculator me-2"></i><strong>Total Rent:</strong>{' '}
-                                        ₹{totalRent}
-                                    </p>
-                                    <p className="mb-2">
-                                        <i className="fas fa-shield-alt me-2"></i>
-                                        <strong>Security Deposit<sup className="text-danger">*</sup>:</strong>{' '}
-                                        ₹{deposit}
-                                    </p>
-                                    <hr />
-                                    <p className="fw-bold fs-5 mb-0">
-                                        <i className="fas fa-money-bill-wave me-2"></i>
-                                        <strong>Total Price:</strong> ₹{totalPrice}
-                                    </p>
+                                <div className="mb-2 d-flex justify-content-between">
+                                    <span className="text-muted">Total rent</span>
+                                    <strong>₹{summary.totalRent}</strong>
+                                </div>
+                                <hr />
+                                <div className="d-flex justify-content-between">
+                                    <span className="fw-bold">Grand total</span>
+                                    <span className="fw-bold" style={{ color: 'var(--primary)' }}>
+                                        ₹{summary.grandTotal}
+                                    </span>
                                 </div>
                             </div>
 
                             <div className="card-footer">
-                                <h6 className="text-center mb-2">
-                                    <sup className="text-danger">*</sup>Deposit Terms
-                                </h6>
-                                <ol className="small mb-0">
-                                    <li>Aadhar photocopy & original must be shown at delivery.</li>
-                                    <li>Deposit is refundable after book return in good condition.</li>
-                                </ol>
+                                <div className="small text-muted text-center">
+                                    Final amount is total rent for selected days.
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -318,7 +362,7 @@ const Checkout = () => {
                                     <hr className="my-4" />
 
                                     <button className="w-100 btn btn-primary btn-lg" type="submit">
-                                        <i className="fas fa-check-circle me-2"></i>Place Your Order
+                                        <i className="fas fa-check-circle me-2"></i>Confirm Rental
                                     </button>
                                 </form>
                             </div>

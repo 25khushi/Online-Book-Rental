@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Validator } from '../utils/validator';
+import { loginWithEmail } from '../utils/auth';
 
 const Login = () => {
     const navigate = useNavigate();
+    const location = useLocation();
     const [formData, setFormData] = useState({
         email: '',
         password: ''
@@ -37,8 +39,17 @@ const Login = () => {
             return;
         }
 
+        const res = loginWithEmail({ email: formData.email, password: formData.password });
+        if (!res.ok) {
+            setError(res.error || 'Login failed');
+            return;
+        }
         alert('Login successful!');
-        navigate('/');
+        navigate(location.state?.from || '/');
+    };
+
+    const goProvider = (provider) => {
+        navigate(`/login/${provider}`, { state: { from: location.state?.from || '/' } });
     };
 
     return (
@@ -105,13 +116,13 @@ const Login = () => {
                     <div className="divider text-center my-3" style={{ color: '#94a3b8' }}>OR</div>
 
                     <div className="d-grid gap-2">
-                        <button type="button" className="btn social-btn btn-google">
+                        <button type="button" className="btn social-btn btn-google" onClick={() => goProvider('google')}>
                             <i className="fab fa-google me-2"></i> Continue with Google
                         </button>
-                        <button type="button" className="btn social-btn btn-facebook">
+                        <button type="button" className="btn social-btn btn-facebook" onClick={() => goProvider('facebook')}>
                             <i className="fab fa-facebook-f me-2"></i> Continue with Facebook
                         </button>
-                        <button type="button" className="btn social-btn btn-github">
+                        <button type="button" className="btn social-btn btn-github" onClick={() => goProvider('github')}>
                             <i className="fab fa-github me-2"></i> Continue with GitHub
                         </button>
                     </div>

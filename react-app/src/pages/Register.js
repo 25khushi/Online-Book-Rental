@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Validator } from '../utils/validator';
+import { registerUser } from '../utils/auth';
 
 const Register = () => {
     const navigate = useNavigate();
@@ -47,7 +48,17 @@ const Register = () => {
         setErrors(newErrors);
 
         if (Object.keys(newErrors).length === 0) {
-            alert('Registration successful!');
+            const res = registerUser({
+                name: formData.name,
+                email: formData.email,
+                mobile: formData.mobile,
+                password: formData.password,
+            });
+            if (!res.ok) {
+                alert(res.error || 'Registration failed');
+                return;
+            }
+            alert('Registration successful! Please login.');
             navigate('/login');
         }
     };

@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { getCart } from '../utils/cart';
+import { getCurrentUser, logout } from '../utils/auth';
 
 const Header = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const [isScrolled, setIsScrolled] = useState(false);
+    const [cartCount, setCartCount] = useState(0);
+    const [user, setUser] = useState(null);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -12,6 +16,24 @@ const Header = () => {
         };
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    useEffect(() => {
+        const sync = () => setCartCount(getCart().length);
+        sync();
+        window.addEventListener('storage', sync);
+        return () => window.removeEventListener('storage', sync);
+    }, []);
+
+    useEffect(() => {
+        const sync = () => setUser(getCurrentUser());
+        sync();
+        window.addEventListener('auth:changed', sync);
+        window.addEventListener('storage', sync);
+        return () => {
+            window.removeEventListener('auth:changed', sync);
+            window.removeEventListener('storage', sync);
+        };
     }, []);
 
     const handleSearch = (e) => {
@@ -55,6 +77,11 @@ const Header = () => {
                             </Link>
                         </li>
                         <li className="nav-item">
+                            <Link className="nav-link" to="/my-orders">
+                                <i className="fas fa-receipt me-1"></i>My Orders
+                            </Link>
+                        </li>
+                        <li className="nav-item">
                             <Link className="nav-link" to="/about">
                                 <i className="fas fa-users me-1"></i>About
                             </Link>
@@ -81,9 +108,54 @@ const Header = () => {
                         </div>
                     </form>
 
-                    <Link className="btn btn-outline-light login-btn px-3" to="/login">
-                        <i className="fas fa-user me-1"></i>Login
-                    </Link>
+                    <div className="d-flex align-items-center gap-2">
+                        <Link className="btn btn-outline-light position-relative px-3" to="/my-rentals" aria-label="My Rentals Cart">
+                            <i className="fas fa-shopping-bag"></i>
+                            {cartCount > 0 && (
+                                <span
+                                    className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark"
+                                >
+                                    {cartCount}
+                                </span>
+                            )}
+                        </Link>
+
+                        {user ? (
+                            <div className="dropdown">
+                                <button
+                                    className="btn btn-outline-light login-btn px-3 dropdown-toggle"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                >
+                                    <i className="fas fa-user me-1"></i>{user.name}
+                                </button>
+                                <ul className="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <Link className="dropdown-item" to="/my-orders">
+                                            <i className="fas fa-receipt me-2"></i>My Orders
+                                        </Link>
+                                    </li>
+                                    <li><hr className="dropdown-divider" /></li>
+                                    <li>
+                                        <button
+                                            className="dropdown-item"
+                                            onClick={() => {
+                                                logout();
+                                                navigate('/');
+                                            }}
+                                        >
+                                            <i className="fas fa-sign-out-alt me-2"></i>Logout
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        ) : (
+                            <Link className="btn btn-outline-light login-btn px-3" to="/login">
+                                <i className="fas fa-user me-1"></i>Login
+                            </Link>
+                        )}
+                    </div>
                 </div>
             </div>
         </nav>

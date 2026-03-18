@@ -386,6 +386,238 @@ h2 { color: var(--primary); font-weight: 700; }
     display: block;
 }
 
+/* =========================================================
+   DAYS STEPPER (Rent days)
+========================================================= */
+.days-stepper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    max-width: 320px;
+}
+
+.days-stepper--compact {
+    max-width: 240px;
+}
+
+.days-stepper-label {
+    color: var(--text-dark);
+}
+
+.days-stepper-control {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.days-stepper-btn {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.days-stepper-btn:hover {
+    background: rgba(139, 111, 71, 0.08);
+}
+
+.days-stepper-btn:active {
+    transform: scale(0.98);
+}
+
+.days-stepper-value {
+    min-width: 64px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    border-left: 1px solid rgba(0, 0, 0, 0.08);
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+    letter-spacing: 0.5px;
+}
+
+.days-stepper-hint {
+    margin-top: -2px;
+}
+
+/* =========================================================
+   CART LAYOUT (My Rentals)
+========================================================= */
+.cart-list {
+    display: grid;
+    gap: 14px;
+}
+
+.cart-row {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 14px;
+    padding: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    background: var(--bg-light);
+}
+
+.cart-main {
+    min-width: 0;
+}
+
+.cart-title {
+    font-weight: 700;
+}
+
+.cart-remove {
+    padding: 0;
+    color: #dc3545;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cart-remove:hover {
+    text-decoration: underline;
+    color: #b02a37;
+}
+
+.cart-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.cart-bottom {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 12px;
+    align-items: start;
+    margin-top: 12px;
+}
+
+.cart-prices {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.cart-price-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.cart-price-line--total {
+    margin-bottom: 0;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================================
+   CHECKOUT SUMMARY LIST
+========================================================= */
+.checkout-items {
+    display: grid;
+    gap: 10px;
+}
+
+.checkout-item {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    background: var(--bg-light);
+}
+
+.checkout-book-thumb {
+    width: 54px;
+    height: 72px;
+    object-fit: cover;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff;
+}
+
+/* =========================================================
+   MY ORDERS (better UI)
+========================================================= */
+.order-card {
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.order-total {
+    color: var(--primary);
+    font-size: 1.15rem;
+}
+
+.order-status-badge {
+    background: rgba(107, 122, 143, 0.15);
+    color: var(--secondary);
+    border: 1px solid rgba(107, 122, 143, 0.35);
+    font-weight: 700;
+}
+
+.order-bill {
+    background: #fff;
+    border: 1px dashed rgba(0, 0, 0, 0.18);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.order-bill-total {
+    padding-top: 8px;
+    margin-top: 8px;
+    border-top: 1px dashed rgba(0, 0, 0, 0.18);
+}
+
+.order-items {
+    display: grid;
+    gap: 10px;
+}
+
+.order-item-row {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    background: var(--bg-light);
+}
+
+.order-item-thumb {
+    width: 44px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff;
+}
+
+.order-item-main {
+    min-width: 0;
+}
+
+.order-item-price {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 .card-back {
     background: linear-gradient(135deg, var(--primary), var(--secondary));
     display: flex;
@@ -585,6 +817,19 @@ h2 { color: var(--primary); font-weight: 700; }
         max-width: 100%;
         height: 220px;
         margin: 0 auto;
+    }
+
+    .cart-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .order-item-row {
+        grid-template-columns: 44px 1fr;
+    }
+
+    .order-item-price {
+        grid-column: 2;
+        justify-self: start;
     }
 }
 
